@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tyler Anthony — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Full-stack software developer and mechanical engineering graduate based in St. John's, NL. Open to new opportunities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #09090b;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.07);
+        --card-hover-border: rgba(255, 255, 255, 0.14);
+        --text-primary: #f4f4f5;
+        --text-secondary: #a1a1aa;
+        --text-muted: #52525b;
+        --accent: #6366f1;
+        --accent-bright: #818cf8;
+        --pink: #ec4899;
+        --emerald: #10b981;
+        --sky: #0ea5e9;
+        --radius: 16px;
+        --radius-sm: 10px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ── AMBIENT BLOBS ─────────────────────── */
+      .blobs {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.22;
+      }
+      .blob-indigo {
+        width: 750px;
+        height: 750px;
+        background: radial-gradient(
+          circle at 40% 40%,
+          #4338ca,
+          transparent 70%
+        );
+        top: -220px;
+        left: -180px;
+        animation: drift1 22s ease-in-out infinite alternate;
+      }
+      .blob-pink {
+        width: 560px;
+        height: 560px;
+        background: radial-gradient(
+          circle at 50% 50%,
+          #be185d,
+          transparent 70%
+        );
+        top: 35%;
+        right: -120px;
+        animation: drift2 28s ease-in-out infinite alternate;
+      }
+      .blob-emerald {
+        width: 640px;
+        height: 640px;
+        background: radial-gradient(
+          circle at 50% 50%,
+          #065f46,
+          transparent 70%
+        );
+        bottom: 8%;
+        left: 10%;
+        animation: drift3 24s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift1 {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        40% {
+          transform: translate(70px, 55px) scale(1.08);
+        }
+        100% {
+          transform: translate(30px, 110px) scale(0.94);
+        }
+      }
+      @keyframes drift2 {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        40% {
+          transform: translate(-55px, 75px) scale(0.91);
+        }
+        100% {
+          transform: translate(-25px, -65px) scale(1.06);
+        }
+      }
+      @keyframes drift3 {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        40% {
+          transform: translate(65px, -45px) scale(1.09);
+        }
+        100% {
+          transform: translate(-45px, 35px) scale(0.93);
+        }
+      }
+
+      /* ── LAYOUT ────────────────────────────── */
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      section {
+        padding: 56px 0;
+      }
+
+      /* ── GLASS CARD ────────────────────────── */
+      .glass {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .glass:hover {
+        border-color: var(--card-hover-border);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ── SECTION HEADERS ───────────────────── */
+      .section-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--accent-bright);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-size: clamp(1.6rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+      .section-desc {
+        font-size: 0.97rem;
+        color: var(--text-secondary);
+        max-width: 500px;
+        margin-bottom: 44px;
+      }
+
+      /* ── HEADER / HERO ─────────────────────── */
+      #hero {
+        padding-top: 110px;
+        padding-bottom: 24px;
+      }
+      #projects {
+        padding-top: 20px;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--emerald);
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.22);
+        border-radius: 100px;
+        padding: 5px 13px;
+        margin-bottom: 28px;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--emerald);
+        animation: blink 2.2s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.8);
+        }
+      }
+
+      .hero-name {
+        font-size: clamp(3rem, 7vw, 5rem);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        background: linear-gradient(145deg, #f4f4f5 10%, #71717a 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+      }
+
+      .hero-role {
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 22px;
+      }
+
+      .hero-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+      .hero-location svg {
+        flex-shrink: 0;
+      }
+
+      /* ── QUICK LINKS ───────────────────────── */
+      #quick-links {
+        padding: 0 0 48px;
+      }
+
+      .links-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .link-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.76rem;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 100px;
+        padding: 9px 18px;
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+        transition:
+          color 0.2s,
+          border-color 0.2s,
+          background 0.2s,
+          transform 0.2s;
+      }
+      .link-btn:hover {
+        color: var(--text-primary);
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateY(-2px);
+      }
+      .link-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      /* ── PROJECT CARDS ─────────────────────── */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .project-card {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 30px;
+        cursor: default;
+      }
+
+      .project-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          520px circle at var(--mx, -600px) var(--my, -600px),
+          rgba(99, 102, 241, 0.1),
+          transparent 42%
+        );
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 0;
+      }
+      .project-card:hover::after {
+        opacity: 1;
+      }
+      .project-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .project-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+
+      .project-name-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+
+      .project-name {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .badge-live {
+        font-family: "DM Mono", monospace;
+        font-size: 0.63rem;
+        color: var(--emerald);
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        border-radius: 100px;
+        padding: 3px 9px;
+      }
+      .badge-internal {
+        font-family: "DM Mono", monospace;
+        font-size: 0.63rem;
+        color: var(--text-muted);
+        background: rgba(82, 82, 91, 0.15);
+        border: 1px solid rgba(82, 82, 91, 0.25);
+        border-radius: 100px;
+        padding: 3px 9px;
+      }
+      .badge-wip {
+        font-family: "DM Mono", monospace;
+        font-size: 0.63rem;
+        color: #fb923c;
+        background: rgba(251, 146, 60, 0.1);
+        border: 1px solid rgba(251, 146, 60, 0.22);
+        border-radius: 100px;
+        padding: 3px 9px;
+      }
+
+      .project-desc {
+        font-size: 0.91rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.66rem;
+        color: var(--accent-bright);
+        background: rgba(99, 102, 241, 0.07);
+        border: 1px solid rgba(99, 102, 241, 0.16);
+        border-radius: 6px;
+        padding: 4px 9px;
+      }
+
+      .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .proj-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .proj-link:hover {
+        color: var(--text-primary);
+      }
+      .proj-link svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      /* ── EXPERIENCE ────────────────────────── */
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .tl-card {
+        padding: 26px 28px;
+      }
+
+      .tl-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+
+      .tl-title {
+        font-size: 1.03rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .tl-period {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .tl-company {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--accent-bright);
+        margin-bottom: 3px;
+      }
+
+      .tl-location {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+
+      .tl-desc {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      .tl-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      /* ── EDUCATION ─────────────────────────── */
+      .edu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .edu-card {
+        padding: 26px 24px;
+      }
+
+      .edu-degree {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 5px;
+        line-height: 1.35;
+      }
+
+      .edu-school {
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--accent-bright);
+        margin-bottom: 6px;
+      }
+
+      .edu-meta {
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--text-muted);
+      }
+
+      /* ── SKILLS ────────────────────────────── */
+      .skills-group-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.66rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        margin-bottom: 12px;
+      }
+      .skills-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+
+      .skill {
+        font-family: "DM Mono", monospace;
+        font-size: 0.76rem;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+        padding: 8px 16px;
+        backdrop-filter: blur(8px);
+        transition:
+          color 0.2s,
+          border-color 0.2s,
+          background 0.2s;
+        cursor: default;
+      }
+      .skill:hover {
+        color: var(--text-primary);
+        border-color: rgba(99, 102, 241, 0.32);
+        background: rgba(99, 102, 241, 0.06);
+      }
+      .skill-ai {
+        font-family: "DM Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent-bright);
+        background: rgba(99, 102, 241, 0.08);
+        border: 1px solid rgba(99, 102, 241, 0.22);
+        border-radius: 8px;
+        padding: 9px 18px;
+        backdrop-filter: blur(8px);
+        transition:
+          color 0.2s,
+          border-color 0.2s,
+          background 0.2s;
+        cursor: default;
+      }
+      .skill-ai:hover {
+        color: #c7d2fe;
+        border-color: rgba(99, 102, 241, 0.5);
+        background: rgba(99, 102, 241, 0.14);
+      }
+
+      /* ── CONTACT ───────────────────────────── */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .contact-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 22px;
+        text-decoration: none;
+        transition:
+          border-color 0.25s,
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .contact-card:hover {
+        border-color: var(--card-hover-border);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .c-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .c-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .c-indigo {
+        background: rgba(99, 102, 241, 0.12);
+        color: var(--accent-bright);
+      }
+      .c-emerald {
+        background: rgba(16, 185, 129, 0.1);
+        color: #34d399;
+      }
+      .c-pink {
+        background: rgba(236, 72, 153, 0.1);
+        color: #f472b6;
+      }
+      .c-sky {
+        background: rgba(14, 165, 233, 0.1);
+        color: #38bdf8;
+      }
+
+      .c-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.66rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        margin-bottom: 3px;
+      }
+      .c-value {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      /* ── RESUME / AI HIGHLIGHT ─────────────────────────── */
+      .ai-card {
+        padding: 30px 32px;
+        margin-bottom: 36px;
+        position: relative;
+        overflow: hidden;
+      }
+      .ai-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 20% 50%,
+          rgba(99, 102, 241, 0.13),
+          transparent 62%
+        );
+        pointer-events: none;
+      }
+      .ai-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .ai-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .ai-badge {
+        font-family: "DM Mono", monospace;
+        font-size: 0.63rem;
+        color: var(--accent-bright);
+        background: rgba(99, 102, 241, 0.12);
+        border: 1px solid rgba(99, 102, 241, 0.32);
+        border-radius: 100px;
+        padding: 4px 12px;
+        letter-spacing: 0.1em;
+      }
+      .ai-card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .ai-card-desc {
+        font-size: 0.91rem;
+        color: var(--text-secondary);
+        line-height: 1.75;
+        margin-bottom: 22px;
+        max-width: 660px;
+      }
+      .resume-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.76rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        background: rgba(99, 102, 241, 0.09);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 100px;
+        padding: 13px 30px;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .resume-btn:hover {
+        background: rgba(99, 102, 241, 0.18);
+        border-color: rgba(99, 102, 241, 0.55);
+        transform: translateY(-2px);
+      }
+      .resume-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      /* ── FOOTER ────────────────────────────── */
+      footer {
+        padding: 32px 0 52px;
+        border-top: 1px solid var(--card-border);
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .footer-name {
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+      .footer-copy {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      /* ── REVEAL ANIMATIONS ─────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .d1 {
+        transition-delay: 0.06s;
+      }
+      .d2 {
+        transition-delay: 0.12s;
+      }
+      .d3 {
+        transition-delay: 0.18s;
+      }
+      .d4 {
+        transition-delay: 0.24s;
+      }
+
+      /* ── RESPONSIVE ────────────────────────── */
+      @media (max-width: 660px) {
+        #hero {
+          padding-top: 64px;
+        }
+        section {
+          padding: 60px 0;
+        }
+        .edu-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .project-card {
+          padding: 22px 20px;
+        }
+        .tl-card {
+          padding: 22px 20px;
+        }
+      }
+      @media (max-width: 420px) {
+        .container {
+          padding: 0 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ambient blobs -->
+    <div class="blobs" aria-hidden="true">
+      <div class="blob blob-indigo"></div>
+      <div class="blob blob-pink"></div>
+      <div class="blob blob-emerald"></div>
+    </div>
+
+    <!-- ─── HERO ──────────────────────────────────────────── -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-badge reveal">Open to opportunities</div>
+        <h1 class="hero-name reveal d1">Tyler Anthony</h1>
+        <p class="hero-role reveal d2">
+          Full-Stack Developer &amp; Mechanical Engineering Graduate
+        </p>
+        <span class="hero-location reveal d3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          St. John's, NL
+        </span>
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS ──────────────────────────────────────── -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title reveal d1">Projects</h2>
+
+        <div class="projects-grid">
+          <!-- NLP Finance -->
+          <div class="project-card glass reveal">
+            <div class="project-header">
+              <div class="project-name-row">
+                <span class="project-name">NLP Finance Platform</span>
+                <span class="badge-live">● Live</span>
+              </div>
+            </div>
+            <p class="project-desc">
+              Full-stack business platform for a powersports financing company
+              in NL. Customer-facing vehicle marketplace with financing
+              applications, plus an internal dashboard for leads, inventory,
+              deals, and revenue reporting. Auth via Microsoft Entra, CSV bulk
+              import for dealer inventory.
+            </p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MUI</span>
+              <span class="tag">Vercel</span>
+            </div>
+            <div class="project-links">
+              <a
+                href="https://nlpfinance-iota.vercel.app"
+                target="_blank"
+                rel="noopener"
+                class="proj-link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                Live Demo
+              </a>
+              <a
+                href="https://github.com/tyleranthony11/NLP-Finance-App"
+                target="_blank"
+                rel="noopener"
+                class="proj-link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                  />
+                </svg>
+                Frontend Repo
+              </a>
+              <a
+                href="https://github.com/tyleranthony11/nlp-finance-api"
+                target="_blank"
+                rel="noopener"
+                class="proj-link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                  />
+                </svg>
+                Backend Repo
+              </a>
+            </div>
+          </div>
+
+          <!-- Golf Tourney -->
+          <div class="project-card glass reveal d1">
+
+            <div class="project-header">
+              <div class="project-name-row">
+                <span class="project-name">Golf Tourney</span>
+                <span class="badge-live">● Live</span>
+              </div>
+            </div>
+            <p class="project-desc">
+              Browser-based golf tournament manager with player registration,
+              score posting, handicap calculations, and live leaderboards.
+              Supports 25,000+ USA courses via Golf API plus manually entered
+              Canadian courses. 3-day weather forecast lookup for tournament day
+              planning.
+            </p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">Golf API</span>
+              <span class="tag">Weather API</span>
+              <span class="tag">LocalStorage</span>
+            </div>
+            <div class="project-links">
+              <a
+                href="https://golftourney.vercel.app"
+                target="_blank"
+                rel="noopener"
+                class="proj-link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                Live Demo
+              </a>
+              <a
+                href="https://github.com/tyleranthony11/Golf-Tourney"
+                target="_blank"
+                rel="noopener"
+                class="proj-link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                  />
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Dealer Inventory Scraper -->
+          <div class="project-card glass reveal d2">
+            <div class="project-header">
+              <div class="project-name-row">
+                <span class="project-name">Dealer Inventory Scraper</span>
+                <span class="badge-internal">Internal Tool</span>
+              </div>
+            </div>
+            <p class="project-desc">
+              AI-powered scraper built in Cursor that pulls dealer inventory
+              from external sites and converts it to clean, structured CSV for
+              bulk import into the NLP Finance marketplace. Reduces manual data
+              entry from hours to seconds.
+            </p>
+            <div class="tags">
+              <span class="tag">AI / Cursor</span>
+              <span class="tag">Web Scraping</span>
+              <span class="tag">CSV Export</span>
+              <span class="tag">Automation</span>
+              <span class="tag">Zapier</span>
+              <span class="tag">Notion</span>
+            </div>
+          </div>
+
+          <!-- Personal Life App -->
+          <div class="project-card glass reveal d3">
+            <div class="project-header">
+              <div class="project-name-row">
+                <span class="project-name">Personal Life App</span>
+                <span class="badge-wip">⬡ In Progress</span>
+              </div>
+            </div>
+            <p class="project-desc">
+              All-in-one personal dashboard for tracking gym sessions,
+              nutrition, sleep, and groceries. Built around streak systems and
+              detailed stats so patterns are easy to spot and habits actually
+              stick. Designed around my own daily routines.
+            </p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Streak Systems</span>
+              <span class="tag">Data Viz</span>
+              <span class="tag">Claude AI</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── QUICK LINKS ───────────────────────────────────── -->
+    <section id="quick-links">
+      <div class="container">
+        <div class="links-row reveal">
+          <a
+            href="https://github.com/tyleranthony11"
+            target="_blank"
+            rel="noopener"
+            class="link-btn"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+              />
+            </svg>
+            GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/tyleranthony1"
+            target="_blank"
+            rel="noopener"
+            class="link-btn"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="mailto:tmanthony@mun.ca" class="link-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            Email
+          </a>
+          <a href="tel:+17092930464" class="link-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.06 6.06l1.19-.87a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            (709) 293-0464
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SKILLS ────────────────────────────────────────── -->
+    <section id="skills">
+      <div class="container">
+        <p class="section-label reveal">Toolkit</p>
+        <h2 class="section-title reveal d1">Tech Stack</h2>
+
+        <div class="reveal d2">
+          <p class="skills-group-label">AI Tools</p>
+          <div class="skills-wrap">
+            <span class="skill-ai">Claude</span>
+            <span class="skill-ai">Claude Code</span>
+            <span class="skill-ai">Cursor</span>
+            <span class="skill-ai">AI Scraping</span>
+            <span class="skill-ai">Prompt Engineering</span>
+            <span class="skill-ai">Workflow Automation</span>
+          </div>
+
+          <p class="skills-group-label">Frontend</p>
+          <div class="skills-wrap">
+            <span class="skill">React</span>
+            <span class="skill">TypeScript</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">HTML / CSS</span>
+            <span class="skill">MUI</span>
+          </div>
+
+          <p class="skills-group-label">Backend &amp; Data</p>
+          <div class="skills-wrap">
+            <span class="skill">Node.js</span>
+            <span class="skill">Express</span>
+            <span class="skill">PostgreSQL</span>
+            <span class="skill">REST APIs</span>
+            <span class="skill">pgAdmin</span>
+          </div>
+
+          <p class="skills-group-label">Tools &amp; Platforms</p>
+          <div class="skills-wrap">
+            <span class="skill">Git</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Vercel</span>
+            <span class="skill">Postman</span>
+            <span class="skill">Microsoft Entra</span>
+            <span class="skill">Retool</span>
+            <span class="skill">Zapier</span>
+            <span class="skill">Notion</span>
+            <span class="skill">SolidWorks</span>
+            <span class="skill">AutoCAD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────── -->
+    <section id="contact">
+      <div class="container">
+        <p class="section-label reveal">Get in touch</p>
+        <h2 class="section-title reveal d1">Contact</h2>
+
+        <div class="contact-grid">
+          <a href="mailto:tmanthony@mun.ca" class="contact-card glass reveal">
+            <div class="c-icon c-indigo">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value">tmanthony@mun.ca</div>
+            </div>
+          </a>
+
+          <a href="tel:+17092930464" class="contact-card glass reveal d1">
+            <div class="c-icon c-emerald">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.06 6.06l1.19-.87a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="c-label">Phone</div>
+              <div class="c-value">(709) 293-0464</div>
+            </div>
+          </a>
+
+          <a
+            href="https://github.com/tyleranthony11"
+            target="_blank"
+            rel="noopener"
+            class="contact-card glass reveal d2"
+          >
+            <div class="c-icon c-pink">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="c-label">GitHub</div>
+              <div class="c-value">github.com/tyleranthony11</div>
+            </div>
+          </a>
+
+          <a
+            href="https://linkedin.com/in/tyleranthony1"
+            target="_blank"
+            rel="noopener"
+            class="contact-card glass reveal d3"
+          >
+            <div class="c-icon c-sky">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="c-label">LinkedIn</div>
+              <div class="c-value">linkedin.com/in/tyleranthony1</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── EXPERIENCE ─────────────────────────────────────── -->
+    <section id="experience">
+      <div class="container">
+        <p class="section-label reveal">Career</p>
+        <h2 class="section-title reveal d1">Experience</h2>
+
+        <div class="timeline">
+          <div class="tl-card glass reveal">
+            <div class="tl-top">
+              <div>
+                <div class="tl-title">Marketplace Admin / Software Developer</div>
+                <div class="tl-company">NLP Finance Inc.</div>
+                <div class="tl-location">Grand Falls-Windsor, NL</div>
+              </div>
+              <span class="tl-period">Jan 2025 – Present</span>
+            </div>
+            <div class="tl-desc">
+              Building and maintaining a full-stack platform for a powersports financing company —
+              customer-facing vehicle marketplace, internal lead/inventory/deal dashboard, and revenue
+              reporting. Set up Retool dashboards, Zapier automations, REST APIs, and an AI-powered
+              dealer inventory scraper. Microsoft Entra authentication across the platform.
+            </div>
+            <div class="tl-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Retool</span>
+              <span class="tag">Zapier</span>
+              <span class="tag">Microsoft Entra</span>
+              <span class="tag">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="tl-card glass reveal d1">
+            <div class="tl-top">
+              <div>
+                <div class="tl-title">Engineering Co-op (×3)</div>
+                <div class="tl-company">Iron Ore Company of Canada · Government of NL · CFM Service</div>
+                <div class="tl-location">Newfoundland &amp; Labrador</div>
+              </div>
+              <span class="tl-period">2021 – 2023</span>
+            </div>
+            <div class="tl-desc">
+              Three co-op rotations spanning industry and government. Asset management and reliability
+              engineering at IOC (Labrador City), infrastructure planning for the Province of NL, and
+              NDE testing and field work at CFM Service. Built a 10-year capital forecast model for
+              infrastructure asset planning.
+            </div>
+            <div class="tl-tags">
+              <span class="tag">Asset Management</span>
+              <span class="tag">Reliability Engineering</span>
+              <span class="tag">Infrastructure Planning</span>
+              <span class="tag">NDE Testing</span>
+              <span class="tag">Capital Forecasting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ────────────────────────────────────────── -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <span class="footer-name">Tyler Anthony</span>
+          <span class="footer-copy">St. John's, NL · 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // Project card cursor spotlight
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.setProperty("--mx", "-600px");
+          card.style.setProperty("--my", "-600px");
+        });
+      });
+    </script>
+  </body>
+</html>
